@@ -3,9 +3,9 @@
 
 Ask a biomedical question in plain language. BiomedQA reads the live Neo4j schema, asks GPT-4o to write a Cypher query, runs that query on a PrimeKG graph, and returns an answer grounded in the rows Neo4j sent back.
 
-PrimeKG is a precision-medicine knowledge graph of diseases, drugs, exposures, and genes or proteins. The lab notebook [`PrimeKG_Neo4j.ipynb`](PrimeKG_Neo4j.ipynb) is where the chain was tried. [`app.py`](app.py) is the same chain behind a Streamlit box. [`templates.py`](templates.py) holds the Cypher prompt and the worked examples.
+PrimeKG is a precision-medicine knowledge graph of diseases, drugs, exposures, and genes or proteins. 
 
-A connected database in the notebook returned **129,375 nodes**, the published size of [PrimeKG](https://github.com/mims-harvard/PrimeKG). This repo does not load the graph. Neo4j is expected to already contain it.
+https://github.com/user-attachments/assets/6d89cc73-6adc-4cf5-9f1d-a748a115af76
 
 ## What you can ask
 
@@ -16,14 +16,11 @@ Questions the prompt is built for:
 - Drugs indicated for a disease
 - Paths that join an exposure, a disease, and a gene or protein
 
-Two runs already in the notebook:
-
+Example:
 | Question | Cypher the model wrote | Row Neo4j returned |
 | --- | --- | --- |
 | What are the most used treatments for infertility in women? | `MATCH (dr:drug)-[:indication]->(d:disease) WHERE d.node_name CONTAINS 'infertility' RETURN dr.node_name, d.node_name` | Clomifene → female infertility |
 | I did a test and I have hepatitis, what drugs should I take? | `MATCH (d:disease)<-[:indication]-(dr:drug) WHERE d.node_name CONTAINS 'hepatitis' RETURN dr.node_name, d.node_name` | Ritonavir, Lamivudine, Telaprevir, Simeprevir, Grazoprevir, Tenofovir, each tied to a hepatitis disease name |
-
-The second answer is a lookup of `indication` edges. It is not a prescription.
 
 ## How a question moves through BiomedQA
 
