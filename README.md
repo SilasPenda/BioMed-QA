@@ -7,12 +7,6 @@ PrimeKG is a precision-medicine knowledge graph of diseases, drugs, exposures, a
 
 A connected database in the notebook returned **129,375 nodes**, the published size of [PrimeKG](https://github.com/mims-harvard/PrimeKG). This repo does not load the graph. Neo4j is expected to already contain it.
 
-<!--
-Drop a screenshot at docs/images/streamlit-app.png, then uncomment:
-
-![BiomedQA question box and answer](docs/images/streamlit-app.png)
--->
-
 ## What you can ask
 
 Questions the prompt is built for:
@@ -61,7 +55,7 @@ flowchart LR
 BiomedQA/
 ├── app.py                 # Streamlit UI and the question → answer call
 ├── templates.py           # Cypher prompt and five PrimeKG examples
-├── PrimeKG_Neo4j.ipynb    # Same chain, run cell by cell, with saved outputs
+├── BioMed_QA.ipynb    # Same chain, run cell by cell, with saved outputs
 ├── requirements.txt       # python-dotenv, langchain, langchain_openai
 ├── .gitignore             # ignores .env, venv, notebooks checkpoints
 └── README.md
@@ -69,7 +63,7 @@ BiomedQA/
 
 | File | Role |
 | --- | --- |
-| `PrimeKG_Neo4j.ipynb` | Proves the connection (`MATCH (n) RETURN COUNT(n)` → 129,375) and saves two full chain traces. |
+| `BioMed_QA.ipynb` | Proves the connection (`MATCH (n) RETURN COUNT(n)` → 129,375) and saves two full chain traces. |
 | `templates.py` | Prompt the Cypher model sees. Edit the examples here when you want different query shapes. |
 | `app.py` | Imports that prompt, builds `GraphCypherQAChain`, and prints the answer. The graph client and the model are created at import. |
 | `requirements.txt` | Direct packages named today. Streamlit is imported by `app.py` and is not listed yet. |
